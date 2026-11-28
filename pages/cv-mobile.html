@@ -5,678 +5,356 @@
   <meta charset="UTF-8">
   <title>Antonio Guiotto — CV</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <!-- 100% privacy-first analytics -->
+  <meta name="theme-color" content="#0D0D0D" />
   <script async defer src="https://scripts.simpleanalyticscdn.com/latest.js"></script>
   <noscript><img src="https://queue.simpleanalyticscdn.com/noscript.gif" alt="" referrerpolicy="no-referrer-when-downgrade" /></noscript>
-
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Space Grotesk', 'Inter', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            ink: '#0D0D0D',
-            surface: '#161616',
-            'surface-2': '#1C1C1C',
-            'surface-hover': '#222222',
-            border: 'rgba(255,255,255,0.07)',
-            'border-strong': 'rgba(255,255,255,0.12)',
-            sand: '#D4A373',
-            text: '#F5F0EB',
-            'text-muted': 'rgba(245,240,235,0.52)'
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Swiper CSS CDN -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css" />
-
   <style>
-    html { color-scheme: dark; }
-    body { font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-
-    /* Print */
-    @media print {
-      @page { size: A4; margin: 16mm; }
-      nav, footer, .no-print { display: none !important; }
-      body { background: #fff !important; color: #000 !important; }
-      .section-card { border: 1px solid #ddd !important; background: #fff !important; }
-      a { color: #000 !important; text-decoration: none !important; }
-    }
-
-    /* Instaplug clean */
-    .instaplug-widget-wrapper .post-footer,
-    .instaplug-widget-wrapper .post-header,
-    .instaplug-widget-wrapper .slick-prev,
-    .instaplug-widget-wrapper .slick-next,
-    .instaplug-watermark,
-    [class*="slider absolute"] {
-      display: none !important;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --bg: #0D0D0D;
       --surface: #161616;
-      --surface2: #1C1C1C;
-      --hover: #222222;
-      --border: rgba(255,255,255,0.07);
-      --borderStrong: rgba(255,255,255,0.12);
+      --border: rgba(255,255,255,0.08);
       --text: #F5F0EB;
-      --muted: rgba(245,240,235,0.52);
+      --muted: rgba(245,240,235,0.55);
       --sand: #D4A373;
-      --r: 18px;
-      --rs: 14px;
     }
 
-    .section-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 20px;
-    }
-
-    .section-title {
-      font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
+    html { color-scheme: dark; }
+    body {
+      font-family: Inter, system-ui, sans-serif;
+      background: var(--bg);
       color: var(--text);
-      margin-bottom: 14px;
-      padding-bottom: 12px;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+    }
+
+    a { color: inherit; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(13,13,13,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      letter-spacing: -0.02em;
     }
-
-    .pill {
-      display: inline-flex;
+    nav .bar {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font: inherit;
-      font-size: 0.85rem;
-      text-decoration: none;
-      cursor: pointer;
+      justify-content: space-between;
+      padding: 12px 16px;
     }
-
-    .pill:hover { background: rgba(255,255,255,0.06); }
-
-    .pill.primary {
-      background: rgba(212,163,115,0.12);
-      border-color: rgba(212,163,115,0.28);
-      color: var(--text);
-    }
-
-    .pill.primary:hover {
-      background: rgba(212,163,115,0.16);
-      border-color: rgba(212,163,115,0.34);
-    }
-
-    .skill-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 12px;
-      background: rgba(255,255,255,0.04);
-      color: var(--text);
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      border: 1px solid var(--border);
-    }
-
-    .exp-item { padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .exp-item:last-child { border-bottom: none; }
-
-    .company-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      flex: 0 0 auto;
-    }
-
-    .meta-chip {
+    nav a {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.04);
-      border: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.75rem;
-      letter-spacing: 0.04em;
+      text-decoration: none;
+      font-size: 0.875rem;
+    }
+    nav span { font-size: 0.875rem; font-weight: 600; }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: 1.55rem;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .who {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .who img {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .role { color: var(--muted); font-size: 0.9rem; margin-top: 3px; }
+    .lede { margin-top: 14px; color: var(--text); }
+
+    .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .links a {
+      display: inline-flex;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      text-decoration: none;
+      font-size: 0.85rem;
+    }
+
+    h2 {
+      font-family: "Space Grotesk", Inter, sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags span {
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+    }
+    .group { margin-bottom: 12px; }
+    .group:last-child { margin-bottom: 0; }
+    .group p {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+
+    .job { padding: 16px 0; border-bottom: 1px solid var(--border); }
+    .job:first-of-type { padding-top: 0; }
+    .job:last-child { border-bottom: 0; padding-bottom: 0; }
+    .job-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .job h3 { font-size: 1rem; font-weight: 600; }
+    .job .co { color: var(--muted); font-size: 0.88rem; margin-top: 2px; }
+    .when {
+      flex-shrink: 0;
+      font-size: 0.75rem;
+      color: var(--sand);
       white-space: nowrap;
     }
-
-    .meta-chip.sand {
-      background: rgba(212,163,115,0.12);
-      border-color: rgba(212,163,115,0.28);
-      color: rgba(245,240,235,0.86);
+    .job ul {
+      margin: 10px 0 0 1.1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .job li { margin-bottom: 4px; }
+    .job li:last-child { margin-bottom: 0; }
+    .tech {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: rgba(212,163,115,0.9);
     }
 
-    .projects-swiper .swiper-pagination-bullet,
-    .images-swiper .swiper-pagination-bullet {
-      background: rgba(245,240,235,0.25);
+    .work { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .work:first-of-type { padding-top: 0; }
+    .work:last-child { border-bottom: 0; padding-bottom: 0; }
+    .work h3 { font-size: 0.95rem; font-weight: 600; }
+    .work p { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
+
+    footer {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 8px 16px 32px;
+      color: var(--muted);
+      font-size: 0.75rem;
     }
 
-    .projects-swiper .swiper-pagination-bullet-active,
-    .images-swiper .swiper-pagination-bullet-active {
-      background: rgba(212,163,115,0.9);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      nav, footer, .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; }
+      .card { border: 1px solid #ddd !important; background: #fff !important; break-inside: avoid; }
+      .role, .job .co, .job ul, .work p, .group p, h2 { color: #444 !important; }
+      .when, .tech { color: #111 !important; }
+      .tags span, .links a { border-color: #ddd !important; background: #f6f6f6 !important; }
     }
   </style>
-
-  <!-- Theme Initialization Script -->
-  <script>
-    document.documentElement.classList.add('dark');
-  </script>
-
-  <!-- Instaplug Script -->
-  <script async src="https://app.instaplug.app/platform/instaplug.js" onload='window.renderApp({"containerId":"7e1d7260-3f22-437d-8d2c-46771c2c3662","domain":"https://app.instaplug.app/","widgetClass":"","fontFamily":"","color":"","colorLink":"","colorLinkActive":"","colorLinkHover":""});'></script>
 </head>
 
-<body class="bg-ink text-[color:var(--text)]">
-  <nav class="sticky top-0 z-50 bg-ink/80 backdrop-blur-md border-b border-white/5 no-print">
-    <div class="container mx-auto flex items-center justify-between px-4 py-3">
-      <a href="../index.html" class="flex items-center gap-2 text-[color:var(--muted)] hover:text-white transition-colors">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
-        </svg>
-        <span class="text-sm">Home</span>
-      </a>
-      <span class="text-sm font-medium text-white">CV</span>
-      <div class="w-12"></div>
+<body>
+  <nav class="no-print">
+    <div class="bar">
+      <a href="../index.html">← Home</a>
+      <span>CV</span>
+      <span style="width:52px"></span>
     </div>
   </nav>
 
-  <header class="container mx-auto px-4 pt-10 pb-6">
-    <div class="section-card">
-      <div class="flex items-center gap-4">
-        <img class="w-16 h-16 rounded-full object-cover border-2 border-white/10" src="../assets/me.jpeg" alt="Antonio Guiotto">
-        <div class="min-w-0">
-          <h1 class="font-display text-2xl font-bold tracking-tight text-white leading-tight">Antonio Guiotto</h1>
-          <p class="text-sm text-[color:var(--muted)] mt-0.5">Full‑stack developer · Malta / Remote</p>
-        </div>
-      </div>
-
-      <p class="mt-5 text-[color:var(--text)] leading-relaxed">
-        I turn ideas into production‑ready software. Fast, lean, and AI‑driven. No fluff, just execution.
-      </p>
-
-      <div class="mt-5 flex flex-wrap gap-2">
-        <a class="pill primary" href="../index.html">
-          Home
-        </a>
-        <a class="pill" href="mailto:powerhydratoni@gmail.com">Email</a>
-        <a class="pill" href="https://www.linkedin.com/in/antonioguiotto" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="pill" href="https://github.com/palloncino" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <button type="button" class="pill" onclick="window.print()">PDF</button>
-      </div>
-    </div>
-  </header>
-
-  <main class="pb-10">
-    <section id="about" class="container mx-auto px-4 mb-6">
-      <div class="section-card">
-        <h2 class="section-title">About</h2>
-
-        <p class="text-[color:var(--muted)] leading-relaxed">
-          I offer customized development services with maximum flexibility — hourly packages or project‑based quotes, always with clear estimates and transparent communication.
-          I handle the full process end‑to‑end: from concept and architecture to deployment and scale.
-        </p>
-
-        <div class="mt-5 grid gap-2 text-[color:var(--text)]">
-          <div class="flex gap-3">
-            <span class="company-badge" aria-hidden="true">FS</span>
-            <div class="min-w-0">
-              <p class="font-medium">Full‑stack development</p>
-              <p class="text-sm text-[color:var(--muted)]">Backend, frontend, APIs, databases</p>
-            </div>
-          </div>
-          <div class="flex gap-3">
-            <span class="company-badge" aria-hidden="true">ROI</span>
-            <div class="min-w-0">
-              <p class="font-medium">Custom projects</p>
-              <p class="text-sm text-[color:var(--muted)]">Solutions designed to maximize ROI</p>
-            </div>
-          </div>
-          <div class="flex gap-3">
-            <span class="company-badge" aria-hidden="true">FX</span>
-            <div class="min-w-0">
-              <p class="font-medium">Flexible model</p>
-              <p class="text-sm text-[color:var(--muted)]">Hourly or project‑based, zero hidden costs</p>
-            </div>
-          </div>
-          <div class="flex gap-3">
-            <span class="company-badge" aria-hidden="true">AI</span>
-            <div class="min-w-0">
-              <p class="font-medium">AI‑powered workflow</p>
-              <p class="text-sm text-[color:var(--muted)]">Build smarter, faster, with less waste</p>
-            </div>
-          </div>
-        </div>
-
-        <p class="mt-5 text-[color:var(--text)] font-medium">
-          I don’t just code. I build systems that ship, scale, and deliver results.
-        </p>
-      </div>
-    </section>
-
-    <section class="container mx-auto px-4 mb-6">
-      <div class="section-card">
-        <h2 class="section-title">Strengths</h2>
-        <div class="grid gap-3">
-          <div>
-            <p class="font-medium">Product‑minded full‑stack</p>
-            <p class="text-sm text-[color:var(--muted)]">UI → API → DB with pragmatic defaults and smooth UX.</p>
-          </div>
-          <div>
-            <p class="font-medium">UX + polish bias</p>
-            <p class="text-sm text-[color:var(--muted)]">Consistent patterns, careful spacing, thoughtful interactions.</p>
-          </div>
-          <div>
-            <p class="font-medium">Pragmatic engineering</p>
-            <p class="text-sm text-[color:var(--muted)]">Ships fast, keeps abstractions lightweight, iterates safely.</p>
-          </div>
-          <div>
-            <p class="font-medium">Security‑aware</p>
-            <p class="text-sm text-[color:var(--muted)]">Auth threats in mind: hashing, sessions, OTP, CAPTCHA gating.</p>
-          </div>
-          <div>
-            <p class="font-medium">Operational ownership</p>
-            <p class="text-sm text-[color:var(--muted)]">Comfortable owning deployment, backups, data lifecycle.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills" class="container mx-auto px-4 mb-6">
-      <div class="section-card">
-        <h2 class="section-title">Skills</h2>
-
-        <div class="mb-5">
-          <h3 class="text-xs font-semibold tracking-widest uppercase text-[color:var(--muted)] mb-3">Languages & Frameworks</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">JavaScript</span>
-            <span class="skill-tag">TypeScript</span>
-            <span class="skill-tag">PHP</span>
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">React</span>
-            <span class="skill-tag">Node.js</span>
-            <span class="skill-tag">Symfony</span>
-            <span class="skill-tag">Laravel</span>
-          </div>
-        </div>
-
-        <div class="mb-5">
-          <h3 class="text-xs font-semibold tracking-widest uppercase text-[color:var(--muted)] mb-3">Tools & Infrastructure</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">Docker</span>
-            <span class="skill-tag">AWS</span>
-            <span class="skill-tag">MySQL</span>
-            <span class="skill-tag">MongoDB</span>
-            <span class="skill-tag">CI/CD</span>
-            <span class="skill-tag">Playwright</span>
-            <span class="skill-tag">Vitest</span>
-            <span class="skill-tag">GitHub Actions</span>
-          </div>
-        </div>
-
+  <main>
+    <header class="card">
+      <div class="who">
+        <img src="../assets/me.jpeg" alt="Antonio Guiotto">
         <div>
-          <h3 class="text-xs font-semibold tracking-widest uppercase text-[color:var(--muted)] mb-3">Design & Delivery</h3>
-          <div class="flex flex-wrap gap-2">
-            <span class="skill-tag">UI/UX</span>
-            <span class="skill-tag">Figma</span>
-            <span class="skill-tag">Architecture</span>
-            <span class="skill-tag">API design</span>
-            <span class="skill-tag">Observability (Sentry)</span>
-          </div>
+          <h1>Antonio Guiotto</h1>
+          <p class="role">Full-stack developer · Malta / Remote</p>
+        </div>
+      </div>
+      <p class="lede">TypeScript, React, and PHP. Ships product UIs and APIs, then keeps them running.</p>
+      <div class="links">
+        <a href="mailto:powerhydratoni@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/antonioguiotto" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/palloncino" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://buildfast.it" target="_blank" rel="noopener noreferrer">buildfast.it</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Stack</h2>
+      <div class="group">
+        <p>Now</p>
+        <div class="tags">
+          <span>TypeScript</span>
+          <span>React</span>
+          <span>Vite</span>
+          <span>Node.js</span>
+          <span>PHP 8.3</span>
+          <span>Symfony 7</span>
+          <span>MySQL</span>
+          <span>Docker</span>
+          <span>GitHub Actions</span>
+          <span>Playwright</span>
+          <span>Vitest</span>
+        </div>
+      </div>
+      <div class="group">
+        <p>Also</p>
+        <div class="tags">
+          <span>Laravel</span>
+          <span>Express</span>
+          <span>MongoDB</span>
+          <span>AWS S3</span>
+          <span>Firebase</span>
+          <span>Sentry</span>
+          <span>MQTT</span>
+          <span>Linux VPS</span>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="container mx-auto px-4 mb-6">
-      <div class="section-card">
-        <h2 class="section-title">Notable Projects</h2>
-        <div class="swiper-container projects-swiper overflow-hidden rounded-xl">
-          <div class="swiper-wrapper"></div>
-          <div class="swiper-pagination mt-4"></div>
+    <section class="card">
+      <h2>Experience</h2>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Software developer</h3>
+            <p class="co">Cospex Ltd · Gżira, Malta</p>
+          </div>
+          <span class="when">May 2025 — now</span>
         </div>
-      </div>
+        <ul>
+          <li>Multi-tenant SaaS across 7 verticals and 50+ domains: conversion, tracking, photo editing, SMS masking.</li>
+          <li>React + TypeScript frontends (Vite), including image processing and face detection.</li>
+          <li>Symfony 7.2 / PHP 8.3 API: JWT auth, tenant admin, OpenAPI docs, MySQL.</li>
+          <li>Card payments with 3-D Secure; AWS S3, Firebase, Google Translate, Sentry.</li>
+          <li>PHPUnit, Vitest, Playwright; CI on GitHub Actions.</li>
+        </ul>
+        <p class="tech">React · TypeScript · Symfony · PHP 8.3 · MySQL · Docker · AWS · MUI · Playwright</p>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Independent</h3>
+            <p class="co">buildfast.it · Italy / Remote</p>
+          </div>
+          <span class="when">Sep 2023 — now</span>
+        </div>
+        <ul>
+          <li>Product sites and internal tools: Life Panel, Tasse, Operations Malta, Blueprint.</li>
+          <li>Construction quotation app (React, TypeScript, SQL Server).</li>
+          <li>Business registers and PWAs (React, Express, MongoDB).</li>
+          <li>IoT device dashboard over MQTT (Laravel, MariaDB, TLS).</li>
+          <li>Private B2B leather-stock commerce for Gucci / Saint Laurent (TypeScript, Node.js).</li>
+        </ul>
+        <p class="tech">React · TypeScript · Node.js · Laravel · MySQL · MongoDB · MQTT</p>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Software developer</h3>
+            <p class="co">Oval Money · London</p>
+          </div>
+          <span class="when">Nov 2021 — Feb 2023</span>
+        </div>
+        <ul>
+          <li>React + TypeScript account, onboarding, and profile flows on the trading panel.</li>
+          <li>CI/CD with design and QA; Agile delivery.</li>
+        </ul>
+        <p class="tech">React · TypeScript · Redux · AWS</p>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Frontend developer</h3>
+            <p class="co">Sky Italia · Milan</p>
+          </div>
+          <span class="when">Feb 2020 — Aug 2021</span>
+        </div>
+        <ul>
+          <li>NOW TV app on console (Opera): playback UI and Italian-market features under TV memory and input constraints.</li>
+        </ul>
+        <p class="tech">React · Redux · SASS · OIPF</p>
+      </article>
+
+      <article class="job">
+        <div class="job-head">
+          <div>
+            <h3>Frontend developer</h3>
+            <p class="co">A.S. Watson Group · Milan</p>
+          </div>
+          <span class="when">Dec 2018 — Jan 2020</span>
+        </div>
+        <ul>
+          <li>E-commerce storefronts in a monorepo; shared UI modules and accessibility checks.</li>
+        </ul>
+        <p class="tech">Polymer · design system</p>
+      </article>
     </section>
 
-    <section id="experience" class="container mx-auto px-4 mb-6">
-      <div class="section-card">
-        <h2 class="section-title">Experience</h2>
-
-        <div class="exp-item">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3 min-w-0">
-              <span class="company-badge" aria-hidden="true">C</span>
-              <div class="min-w-0">
-                <p class="font-semibold text-white leading-tight">Software Developer</p>
-                <p class="text-sm text-[color:var(--muted)]">Cospex Ltd · Full‑time · Il‑Gżira, Malta</p>
-              </div>
-            </div>
-            <span class="meta-chip sand">May 2025 — Present</span>
-          </div>
-          <ul class="mt-3 text-sm text-[color:var(--muted)] list-disc list-inside space-y-1">
-            <li>Built a multi‑domain SaaS spanning 7 verticals (50+ domains) including conversion, tracking, photo editing, and SMS masking.</li>
-            <li>React + TypeScript frontends with real‑time image processing and face detection.</li>
-            <li>Symfony 7.2 / PHP 8.3 backend: JWT auth, multi‑tenant management, API docs.</li>
-            <li>Payments with multi‑provider support and 3D Secure; CI/CD with GitHub Actions.</li>
-            <li>Integrations: AWS S3, Google Cloud Translation, Firebase, Sentry.</li>
-          </ul>
-          <p class="mt-3 text-xs text-[color:var(--muted)]">Tech: React, TypeScript, Symfony, PHP 8.3, MySQL, Docker, AWS, Vite, Material‑UI, Playwright, Vitest</p>
-        </div>
-
-        <div class="exp-item">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3 min-w-0">
-              <span class="company-badge" aria-hidden="true">AG</span>
-              <div class="min-w-0">
-                <p class="font-semibold text-white leading-tight">Freelance</p>
-                <p class="text-sm text-[color:var(--muted)]">Antonio Guiotto · Self‑employed · Italy / Remote</p>
-              </div>
-            </div>
-            <span class="meta-chip">Sep 2023 — Present</span>
-          </div>
-          <p class="mt-3 text-sm text-[color:var(--muted)] leading-relaxed">
-            UX + software architecture, custom business apps, B2B e‑commerce, and highly customized sites.
-          </p>
-          <ul class="mt-3 text-sm text-[color:var(--muted)] list-disc list-inside space-y-1">
-            <li>Construction quotation app (React TS, Express, MySQL)</li>
-            <li>Storage / activity register app (React TS, Express, MongoDB)</li>
-            <li>Surgeons register PWA (React TS, Express, MongoDB)</li>
-            <li>IoT dashboard with MQTT (Laravel, MariaDB)</li>
-            <li>5+ customized WordPress sites with custom plugins</li>
-          </ul>
-        </div>
-
-        <div class="exp-item">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3 min-w-0">
-              <span class="company-badge" aria-hidden="true">OM</span>
-              <div class="min-w-0">
-                <p class="font-semibold text-white leading-tight">Software Developer</p>
-                <p class="text-sm text-[color:var(--muted)]">Oval Money · Full‑time · London Area</p>
-              </div>
-            </div>
-            <span class="meta-chip">Nov 2021 — Feb 2023</span>
-          </div>
-          <ul class="mt-3 text-sm text-[color:var(--muted)] list-disc list-inside space-y-1">
-            <li>Built secure web apps with React + TypeScript; shipped onboarding/profile features.</li>
-            <li>Worked across CI/CD pipelines; collaborated with designers and QA for quality delivery.</li>
-            <li>Operated in Agile with JIRA/Confluence; owned project updates and priorities.</li>
-          </ul>
-          <p class="mt-3 text-xs text-[color:var(--muted)]">Tech: React, TypeScript, Webpack, Redux, ESLint, Babel, Yarn, AWS</p>
-        </div>
-
-        <div class="exp-item">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3 min-w-0">
-              <span class="company-badge" aria-hidden="true">SK</span>
-              <div class="min-w-0">
-                <p class="font-semibold text-white leading-tight">Frontend Developer</p>
-                <p class="text-sm text-[color:var(--muted)]">Sky Italia · Full‑time · Greater Milan</p>
-              </div>
-            </div>
-            <span class="meta-chip">Feb 2020 — Aug 2021</span>
-          </div>
-          <ul class="mt-3 text-sm text-[color:var(--muted)] list-disc list-inside space-y-1">
-            <li>Developed NOWTV app for console (Opera browser); feature delivery for Italian market.</li>
-            <li>Learned streaming constraints and performance trade‑offs in TV/console environments.</li>
-          </ul>
-          <p class="mt-3 text-xs text-[color:var(--muted)]">Tech: React (classes), Webpack, Redux, SASS, OIPF Video Standard</p>
-        </div>
-
-        <div class="exp-item">
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-start gap-3 min-w-0">
-              <span class="company-badge" aria-hidden="true">AS</span>
-              <div class="min-w-0">
-                <p class="font-semibold text-white leading-tight">Frontend Developer</p>
-                <p class="text-sm text-[color:var(--muted)]">A.S. Watson Group · Full‑time · Milan</p>
-              </div>
-            </div>
-            <span class="meta-chip">Dec 2018 — Jan 2020</span>
-          </div>
-          <ul class="mt-3 text-sm text-[color:var(--muted)] list-disc list-inside space-y-1">
-            <li>Built e‑commerce frontends with Polymer.js in an Agile workflow.</li>
-            <li>Monorepo, internal modules/design system, strict quality processes and accessibility checks.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="container mx-auto px-4 mb-6 overflow-x-hidden">
-      <div class="section-card">
-        <h2 class="section-title">GitHub</h2>
-        <div class="text-center">
-          <div class="mb-8">
-            <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--muted)] mb-4">Contribution Graph</p>
-            <img src="https://ghchart.rshah.org/6366f1/palloncino" alt="GitHub Contribution Graph of palloncino" class="mx-auto w-full rounded-lg">
-          </div>
-
-          <div class="flex flex-col md:flex-row justify-center items-center gap-6">
-            <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=palloncino&theme=tokyonight&show_icons=true&hide_border=true&layout=compact&bg_color=161616" alt="Top Languages" class="max-w-xs rounded-lg">
-            <img src="https://github-readme-stats.vercel.app/api?username=palloncino&theme=tokyonight&show_icons=true&hide_border=true&bg_color=161616" alt="GitHub Stats" class="max-w-xs rounded-lg" style="transform: scale(0.88);">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="container mx-auto px-4 mb-6">
-      <div class="section-card">
-        <h2 class="section-title">Contact</h2>
-        <p class="text-[color:var(--muted)] mb-5">Open to new opportunities and collaborations.</p>
-        <div class="flex flex-col sm:flex-row gap-3">
-          <a href="mailto:powerhydratoni@gmail.com" class="pill primary" style="justify-content:center;">Email</a>
-          <a href="https://www.linkedin.com/in/antonioguiotto" target="_blank" rel="noopener noreferrer" class="pill" style="justify-content:center;">LinkedIn</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="container mx-auto px-4 mb-6">
-      <div class="section-card">
-        <h2 class="section-title">Instagram</h2>
-        <div id="7e1d7260-3f22-437d-8d2c-46771c2c3662"></div>
-      </div>
-    </section>
-
-    <section id="pricing" class="container mx-auto px-4 mb-6">
-      <div class="section-card">
-        <h2 class="section-title">Rates</h2>
-
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6">
-          <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5">
-            <p class="text-2xl font-bold text-white">€36</p>
-            <p class="text-sm text-[color:var(--muted)]">per hour</p>
-          </div>
-          <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5">
-            <p class="text-2xl font-bold text-white">€216</p>
-            <p class="text-sm text-[color:var(--muted)]">per day</p>
-          </div>
-          <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5">
-            <p class="text-2xl font-bold text-white">€1.5k</p>
-            <p class="text-sm text-[color:var(--muted)]">per week</p>
-          </div>
-          <div class="bg-white/5 rounded-xl p-4 text-center border border-white/5">
-            <p class="text-2xl font-bold text-white">€6k</p>
-            <p class="text-sm text-[color:var(--muted)]">per month</p>
-          </div>
-        </div>
-
-        <div class="text-sm text-[color:var(--muted)] space-y-2">
-          <p>• Flexible collaboration with consistent rates</p>
-          <p>• Monthly invoicing based on actual hours</p>
-          <p>• Contracts renewable based on project needs</p>
-        </div>
-      </div>
+    <section class="card">
+      <h2>Selected work</h2>
+      <article class="work">
+        <h3>Cospex platform</h3>
+        <p>Production SaaS: tenants, payments, media, and domain-specific products.</p>
+      </article>
+      <article class="work">
+        <h3>Gucci × Saint Laurent — leather stock</h3>
+        <p>Private commerce for inventory and stock transfers. TypeScript, Node.js.</p>
+      </article>
+      <article class="work">
+        <h3>Sermixer — quotations</h3>
+        <p>Pricing rules, PDF output, auth. React, TypeScript, SQL Server.</p>
+      </article>
+      <article class="work">
+        <h3>Satifiltri — IoT</h3>
+        <p>Device status, alerts, MQTT publish/subscribe. Laravel, MariaDB, Linux VPS.</p>
+      </article>
+      <article class="work">
+        <h3>Operations Malta / Life Panel / Tasse</h3>
+        <p>Shipped products on buildfast.it — property ops, health records, Italian tax tooling.</p>
+      </article>
     </section>
   </main>
 
-  <footer class="border-t border-white/5 py-8 no-print">
-    <div class="container mx-auto text-center px-4">
-      <p class="text-xs text-[color:var(--muted)] tracking-widest uppercase">2026 Antonio Guiotto</p>
-    </div>
-  </footer>
-
-  <!-- Swiper JS CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
-  <script>
-    var projectsData = [];
-
-    function generateProjectsData() {
-      var baseProjects = [
-        {
-          title: "GUCCI - Leather Stocks Commerce Platform",
-          technologies: "TypeScript, Node.js",
-          description: "Developed a private commerce platform for managing leather stock transactions between Gucci and Saint Laurent. Implemented secure authentication, inventory management, and real-time data synchronization.",
-          images: ["../media/gucci.png"]
-        },
-        {
-          title: "SERMIXER - Quotation App",
-          technologies: "React, TypeScript, SQL Server",
-          description: "Built a frontend application for generating complex quotations. Developed custom SQL Server backend for data management. Implemented features like dynamic pricing, PDF generation, and user authentication.",
-          images: ["../media/sermixer-1.png", "../media/sermixer-2.png"]
-        },
-        {
-          title: "SATIFILTRI - IoT devices management",
-          technologies: "Laravel, MariaDB, MQTT hosted on Linux VPS",
-          description: "Developed a Laravel-based dashboard app for IoT device monitoring and management. Integrated an MQTT client to communicate with devices, supporting secure TLS connections and real-time data updates. Built out user roles, logging, and queue-driven background processing for reliability.",
-          images: ["../media/satifiltri-1.png", "../media/satifiltri-2.png"]
-        },
-        {
-          title: "TERMOPAROTTO",
-          technologies: "React, Tailwind, MongoDB",
-          description: "",
-          images: ["../media/termo-1.png", "../media/termo-2.png"]
-        },
-        {
-          title: "OVALX - Trading platform, Account Management Panel App",
-          technologies: "React",
-          description: "",
-          images: ["../media/ovalx-2.png"]
-        },
-        {
-          title: "EDGE - Fully customized and animated website",
-          technologies: "WordPress",
-          description: "",
-          images: ["../media/edge-1.png", "../media/edge-2.png"]
-        },
-        {
-          title: "NOWTV - Vodafone's App for TVs",
-          technologies: "React",
-          description: "Developed and maintained NOWTV application software running on console platforms, gaining experience in video streaming techniques and cross-platform development.",
-          images: ["../media/nowtv-1.png", "../media/nowtv-2.png"]
-        },
-      ];
-      projectsData = baseProjects;
-    }
-
-    function renderProjects() {
-      var projectsContainer = document.querySelector('.projects-swiper .swiper-wrapper');
-      projectsContainer.innerHTML = '';
-
-      projectsData.forEach(function (project) {
-        var projectSlide = document.createElement('div');
-        projectSlide.className = 'swiper-slide w-full';
-
-        var projectContent = `
-          <div style="background: var(--surface2); border: 1px solid var(--border);" class="p-5 rounded-xl">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
-              <div>
-                <h3 class="text-lg font-semibold mb-2 text-white">${project.title}</h3>
-                <p class="text-sm" style="color: rgba(212,163,115,0.95); margin-bottom: 0.75rem;">${project.technologies}</p>
-                <p class="text-sm" style="color: var(--muted); line-height: 1.65;">${project.description}</p>
-              </div>
-              <div>
-                <div class="swiper-container images-swiper overflow-hidden rounded-lg">
-                  <div class="swiper-wrapper">
-                    ${project.images.map(image => `
-                      <div class="swiper-slide w-full">
-                        <img src="${image}" alt="Project Image" class="w-full h-auto object-cover rounded-lg" style="border:1px solid var(--border);">
-                      </div>
-                    `).join('')}
-                  </div>
-                  <div class="swiper-pagination"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        `;
-
-        projectSlide.innerHTML = projectContent;
-        projectsContainer.appendChild(projectSlide);
-      });
-
-      initializeSwipers();
-    }
-
-    function initializeSwipers() {
-      new Swiper('.projects-swiper', {
-        loop: false,
-        slidesPerView: 1,
-        centeredSlides: true,
-        spaceBetween: 0,
-        pagination: {
-          el: '.projects-swiper .swiper-pagination',
-          clickable: true,
-        },
-      });
-
-      var imagesSwipers = document.querySelectorAll('.images-swiper');
-      imagesSwipers.forEach(function (container) {
-        new Swiper(container, {
-          loop: true,
-          slidesPerView: 1,
-          centeredSlides: true,
-          spaceBetween: 0,
-          autoplay: {
-            delay: 4000,
-            disableOnInteraction: true,
-          },
-          pagination: {
-            el: container.querySelector('.swiper-pagination'),
-            clickable: true,
-          },
-          nested: true,
-        });
-      });
-    }
-
-    generateProjectsData();
-    renderProjects();
-  </script>
+  <footer>Malta · 2026</footer>
 </body>
 
 </html>
