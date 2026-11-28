@@ -145,10 +145,27 @@
         a:hover {
             color: var(--strong-white);
         }
+
+        .home-btn {
+            position: fixed;
+            top: calc(10px + env(safe-area-inset-top, 0px));
+            left: 12px;
+            z-index: 50;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff !important;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-shadow: none;
+            border: 2px solid #000;
+        }
     </style>
 </head>
 
 <body class="text-strong-white">
+    <a class="home-btn no-print" href="../index.html">← Home</a>
 
     <!-- Video Background -->
     <video autoplay muted loop class="absolute top-0 left-0 w-full h-full object-cover">
@@ -386,9 +403,8 @@
                         <a href="https://www.linkedin.com/in/antonioguiotto"
                             class="bg-black text-white px-6 py-3 rounded-md font-semibold hover:bg-black dark:bg-black dark:hover:bg-black">Connect
                             on LinkedIn</a>
-                        <a href="../media/cv-2025.pdf" download
-                            class="bg-black text-white px-6 py-3 rounded-md font-semibold hover:bg-black dark:bg-black dark:hover:bg-black">Download
-                            CV</a>
+                        <a href="../index.html"
+                            class="bg-black text-white px-6 py-3 rounded-md font-semibold hover:bg-black dark:bg-black dark:hover:bg-black">Home</a>
                     </div>
                 </section>
             </div>

@@ -63,19 +63,22 @@
       }
     }
 
-    .back {
-      margin-bottom: 0.65rem;
-      font-size: 0.75rem;
-      font-weight: 500;
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+      background: #fff;
+      border-bottom: 1px solid var(--rule);
+      font-size: 0.85rem;
+      font-weight: 700;
     }
 
-    .back a {
-      color: var(--text-soft);
+    .toolbar a {
+      color: var(--text);
       text-decoration: none;
-    }
-
-    .back a:hover {
-      text-decoration: underline;
     }
 
     header {
@@ -328,9 +331,10 @@
 </head>
 
 <body>
+  <div class="toolbar no-print">
+    <a href="../index.html">← Home</a>
+  </div>
   <div class="page">
-    <p class="back no-print"><a href="../index.html">← Back to link hub</a></p>
-
     <header>
       <div>
         <h1>Antonio Guiotto</h1>

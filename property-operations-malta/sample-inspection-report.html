@@ -96,13 +96,26 @@
       color: #8e8e93;
       text-align: center;
     }
+    .home {
+      display: inline-block;
+      margin: 0 16px 12px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: #fff;
+      color: #0a84ff;
+      text-decoration: none;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
     @media print {
       body { background: #fff; padding: 0; }
       .page { box-shadow: none; border-radius: 0; }
+      .home { display: none; }
     }
   </style>
 </head>
 <body>
+  <a class="home" href="./index.html">← Home</a>
   <div class="page">
     <span class="badge">Sample report</span>
     <h1>Property Inspection Report</h1>

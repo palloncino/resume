@@ -76,14 +76,22 @@
     }
 
     .toolbar {
-      max-width: 210mm;
-      margin: 16px auto 0;
-      padding: 0 8px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
       display: flex;
       gap: 12px;
       align-items: center;
+      justify-content: space-between;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+      background: #e7e5e4;
       font-size: 0.8rem;
       color: var(--text-soft);
+    }
+
+    .toolbar .home {
+      font-weight: 700;
+      color: var(--text);
     }
 
     .toolbar a {
@@ -319,8 +327,8 @@
 
 <body>
   <div class="toolbar no-print">
+    <a class="home" href="../index.html">← Home</a>
     <button type="button" onclick="window.print()">Save as PDF / Print</button>
-    <a href="../index.html">← Back</a>
   </div>
 
   <!-- PAGE 1: CV -->
